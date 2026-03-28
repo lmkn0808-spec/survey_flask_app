@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card small-card">
+  <h1>관리자 로그인</h1>
+  <form method="post">
+    <div class="question">
+      <label class="q-title">아이디</label>
+      <input type="text" name="username" required>
+    </div>
+    <div class="question">
+      <label class="q-title">비밀번호</label>
+      <input type="password" name="password" required>
+    </div>
+    <button type="submit" class="btn">로그인</button>
+  </form>
+</div>
+{% endblock %}

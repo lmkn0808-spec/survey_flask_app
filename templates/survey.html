@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+  <h1>{{ survey.title }}</h1>
+  <p class="description">{{ survey.description }}</p>
+
+  <form method="post" action="{{ url_for('submit') }}">
+    {% for q in survey.questions %}
+      <div class="question">
+        <label class="q-title">{{ loop.index }}. {{ q.text }}</label>
+
+        {% if q.type == "radio" %}
+          <div class="options">
+            {% for option in q.options %}
+              <label><input type="radio" name="{{ q.id }}" value="{{ option }}" required> {{ option }}</label>
+            {% endfor %}
+          </div>
+
+        {% elif q.type == "checkbox" %}
+          <div class="options">
+            {% for option in q.options %}
+              <label><input type="checkbox" name="{{ q.id }}" value="{{ option }}"> {{ option }}</label>
+            {% endfor %}
+          </div>
+
+        {% elif q.type == "scale" %}
+          <div class="scale-row">
+            {% for i in range(q.scale_min, q.scale_max + 1) %}
+              <label class="scale-item">
+                <input type="radio" name="{{ q.id }}" value="{{ i }}" required>
+                <span>{{ i }}</span>
+              </label>
+            {% endfor %}
+          </div>
+          <div class="scale-labels">
+            <span>{{ q.scale_labels["1"] }}</span>
+            <span>{{ q.scale_labels["5"] }}</span>
+          </div>
+
+        {% elif q.type == "text" %}
+          <textarea name="{{ q.id }}" rows="4" placeholder="자유롭게 입력해주세요."></textarea>
+        {% endif %}
+      </div>
+    {% endfor %}
+
+    <button type="submit" class="btn">제출하기</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+  <div class="admin-top">
+    <div>
+      <h1>관리자 대시보드</h1>
+      <p class="description">응답 결과를 요약해서 보고, 전체 데이터를 내려받을 수 있습니다.</p>
+    </div>
+    <div class="admin-actions">
+      <a class="btn secondary" href="{{ url_for('export_csv') }}">CSV 다운로드</a>
+      <a class="btn danger" href="{{ url_for('admin_logout') }}">로그아웃</a>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-box">
+      <div class="stat-label">총 응답 수</div>
+      <div class="stat-value">{{ stats.total }}</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">학교생활 만족 평균</div>
+      <div class="stat-value">{{ stats.q2_avg if stats.q2_avg is not none else "-" }}</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">수업/과제 적절성 평균</div>
+      <div class="stat-value">{{ stats.q3_avg if stats.q3_avg is not none else "-" }}</div>
+    </div>
+  </div>
+
+  <h2>학년 분포</h2>
+  <ul>
+    {% for key, value in stats.q1_counts.items() %}
+      <li>{{ key }}: {{ value }}명</li>
+    {% endfor %}
+    {% if not stats.q1_counts %}
+      <li>응답 없음</li>
+    {% endif %}
+  </ul>
+
+  <h2>스트레스 해소 방법</h2>
+  <ul>
+    {% for key, value in stats.q4_counts.items() %}
+      <li>{{ key }}: {{ value }}회 선택</li>
+    {% endfor %}
+    {% if not stats.q4_counts %}
+      <li>응답 없음</li>
+    {% endif %}
+  </ul>
+
+  <h2>전체 응답</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>제출시각</th>
+          <th>학년</th>
+          <th>만족도</th>
+          <th>과제 적절성</th>
+          <th>스트레스 해소</th>
+          <th>개선점</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            <td>{{ row.id }}</td>
+            <td>{{ row.submitted_at }}</td>
+            <td>{{ row.q1 }}</td>
+            <td>{{ row.q2 }}</td>
+            <td>{{ row.q3 }}</td>
+            <td>{{ row.q4 }}</td>
+            <td>{{ row.q5 }}</td>
+          </tr>
+        {% endfor %}
+        {% if not rows %}
+          <tr><td colspan="7">아직 응답이 없습니다.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
